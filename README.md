@@ -1,4 +1,4 @@
-# HelsFilm Android (v1.00.00)
+# HelsFilm Android (v1.01.00)
 
 Dedicated Android mobile client (`com.helsfilm.app`) for HelsFilm, built with Compose Multiplatform and Media3 ExoPlayer.
 
@@ -13,4 +13,4 @@ Dedicated Android mobile client (`com.helsfilm.app`) for HelsFilm, built with Co
 
 ## Release CI
 
-GitHub Actions (`.github/workflows/android-build.yml`) runs unit tests, builds the R8-minified release APK (`HelsFilm-Android-v1.00.00.apk`), computes its SHA-256 checksum, and publishes GitHub Release `v1.00.00`.
+GitHub Actions (`.github/workflows/android-build.yml`) runs unit tests, builds the R8-minified release APK (`HelsFilm-Android-v1.01.00.apk`), computes its SHA-256 checksum, and publishes GitHub Release `v1.01.00`.
