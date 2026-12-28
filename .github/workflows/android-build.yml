@@ -23,9 +23,9 @@ permissions:
   contents: write
 
 env:
-  APP_VERSION: '1.02.00'
-  APP_VERSION_CODE: '3'
-  APK_NAME: 'HelsFilm-Android-v1.02.00.apk'
+  APP_VERSION: '1.03.00'
+  APP_VERSION_CODE: '4'
+  APK_NAME: 'HelsFilm-Android-v1.03.00.apk'
 
 jobs:
   build-apk:
@@ -110,11 +110,11 @@ jobs:
       - name: Upload release APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: HelsFilm-Android-v1.02.00
-          path: HelsFilm-Android-v1.02.00.apk
+          name: HelsFilm-Android-v1.03.00
+          path: HelsFilm-Android-v1.03.00.apk
           if-no-files-found: error
 
-      - name: Publish GitHub Release v1.02.00
+      - name: Publish GitHub Release v1.03.00
         if: (github.event_name == 'push' && github.ref == 'refs/heads/main') || github.event_name == 'workflow_dispatch'
         env:
           GH_TOKEN: ${{ github.token }}
@@ -123,10 +123,9 @@ jobs:
           NOTES=$(cat <<EOF
           HelsFilm Android v${APP_VERSION}
 
-          - HelsFilm Plus plan status & in-app voucher redemption (HELS-XXXX-XXXX)
-          - TV QR Pairing plan-required rejection UI with quick voucher activation
-          - Offline downloads remain unrestricted for all plans
-          - Clean white-label UI, realtime sync, multi-profile + PIN & Player Plus features
+          - Instant TV-screen QR scanner (1280x720 CameraX, continuous center autofocus, 4-pass ZXing decoding)
+          - Startup background plan status refresh & clean post-voucher TV scan flow
+          - Auto-select Indonesian subtitle, hardened VTT/SRT/ASS parser, clean dubbing switch & parallel resolution discovery
           - Built from commit ${GITHUB_SHA}
 
           versionCode=${APP_VERSION_CODE}
